@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Airflow
+logs/
+airflow.db
+airflow.cfg
+webserver_config.py
+
+# Docker
+docker-context-files/
+
+# Data (Don't upload the actual data!)
+data/bronze/
+data/silver/
+data/gold/
+
+# OS specific
+.DS_Store
