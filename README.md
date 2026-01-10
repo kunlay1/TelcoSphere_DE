@@ -181,3 +181,26 @@ Scaling: Migrate the processing layer from Pandas to PySpark to handle Terabyte 
 
 
 AUTHOR: Kunle ROLE: Data Engineer
+
+```mermaid
+graph LR
+    subgraph Docker_Environment [Docker Container]
+        direction LR
+        style Docker_Environment fill:#f9f9f9,stroke:#333,stroke-width:2px
+        
+        Source[Source<br/>Python Script] -->|Ingest| Bronze[(Bronze Layer<br/>CSV)]
+        Bronze -->|Clean & Type| Silver[(Silver Layer<br/>Parquet)]
+        Silver -->|Business Logic| Gold[(Gold Layer<br/>Postgres)]
+    end
+
+    Airflow{{Apache Airflow<br/>Orchestrator}} -.->|Trigger| Source
+    Airflow -.->|Trigger| Bronze
+    Airflow -.->|Trigger| Silver
+    Airflow -.->|Trigger| Gold
+
+    Gold --> Analytics[Analytics<br/>SQL/Dashboards]
+
+    style Airflow fill:#e1f5fe,stroke:#01579b
+    style Gold fill:#fff9c4,stroke:#fbc02d
+    style Silver fill:#e0e0e0,stroke:#616161
+    style Bronze fill:#d7ccc8,stroke:#5d4037
