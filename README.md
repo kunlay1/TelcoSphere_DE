@@ -182,6 +182,7 @@ Scaling: Migrate the processing layer from Pandas to PySpark to handle Terabyte 
 
 AUTHOR: Kunle ROLE: Data Engineer
 
+```mermaid
 erDiagram
     fact_daily_usage {
         int usage_id PK
