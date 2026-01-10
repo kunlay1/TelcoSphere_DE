@@ -204,3 +204,57 @@ graph LR
     style Gold fill:#fff9c4,stroke:#fbc02d
     style Silver fill:#e0e0e0,stroke:#616161
     style Bronze fill:#d7ccc8,stroke:#5d4037
+
+
+
+erDiagram
+    fact_daily_usage {
+        int usage_id PK
+        string subscription_id FK
+        string customer_id FK
+        string plan_id FK
+        date date_key FK
+        decimal data_used_mb
+        int voice_minutes_used
+        int sms_sent
+        decimal revenue_cost
+    }
+
+    dim_customers {
+        string customer_id PK
+        string first_name
+        string last_name
+        string country
+        date signup_date
+    }
+
+    dim_plans {
+        string plan_id PK
+        string plan_name
+        string plan_type
+        decimal plan_monthly_price
+        int plan_limit
+    }
+
+    dim_subscriptions {
+        string subscription_id PK
+        string customer_id
+        string plan_id
+        date start_date
+        date end_date
+        string status
+    }
+
+    dim_date {
+        date date_key PK
+        int year
+        int month
+        int day
+        int quarter
+        boolean is_weekend
+    }
+
+    fact_daily_usage }o--|| dim_customers : "Links to"
+    fact_daily_usage }o--|| dim_plans : "Links to"
+    fact_daily_usage }o--|| dim_subscriptions : "Links to"
+    fact_daily_usage }o--|| dim_date : "Links to"
